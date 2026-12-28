@@ -31,7 +31,8 @@ export async function run(args) {
   for (;;) {
     const data = await holdings(args._[0], { all: Boolean(args.all) });
     if (!args.watch) return { data, text: view(data) };
-    console.clear(); console.log(view(data) + '\n\nUpdated ' + new Date().toLocaleTimeString() + '. Ctrl+C to stop.');
+    if (args.json) console.log(JSON.stringify(data));
+    else { console.clear(); console.log(view(data) + '\n\nUpdated ' + new Date().toLocaleTimeString() + '. Ctrl+C to stop.'); }
     await sleep(60000);
   }
 }
