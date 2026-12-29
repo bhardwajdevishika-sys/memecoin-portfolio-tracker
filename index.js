@@ -23,7 +23,8 @@ export function csv(data) {
 
 export function view(d) {
   const rows = [...(d.holdings || [])].sort((a, b) => (b.value_usd || 0) - (a.value_usd || 0));
-  return [d.wallet, 'Total: ' + usd(d.value_usd) + '  (' + (d.count ?? rows.length) + ' coins' + (d.unpriced ? ', ' + d.unpriced + ' unpriced' : '') + ')', '', table(rows, [['MINT', (h) => h.mint], ['AMOUNT', (h) => num(h.amount, 0)], ['PRICE', (h) => usd(h.price_usd)], ['VALUE', (h) => usd(h.value_usd)], ['PAD', (h) => h.launchpad]])].join('\n');
+  const body = rows.length ? table(rows, [['MINT', (h) => h.mint], ['AMOUNT', (h) => num(h.amount, 0)], ['PRICE', (h) => usd(h.price_usd)], ['VALUE', (h) => usd(h.value_usd)], ['PAD', (h) => h.launchpad]]) : 'No memecoin holdings found.';
+  return [d.wallet, 'Total: ' + usd(d.value_usd) + '  (' + (d.count ?? rows.length) + ' coins' + (d.unpriced ? ', ' + d.unpriced + ' unpriced' : '') + ')', '', body].join('\n');
 }
 
 export async function run(args) {
